@@ -54,7 +54,7 @@ variable "replica_count" {
 }
 
 variable "authorization_mode" {
-  description = "The Immutable. Authorization mode of the instance. Possible values: AUTH_DISABLED IAM_AUTH"
+  description = "The Immutable. Authorization mode of the instance. Possible values: AUTH_DISABLED, IAM_AUTH, TOKEN_AUTH"
   type        = string
   default     = "AUTH_DISABLED"
 }
@@ -234,3 +234,9 @@ variable "server_ca_pool" {
   default     = null
 }
 
+
+variable "acl_policy" {
+  description = "The name of the ACL policy to attach to the instance. Format: projects/{project}/locations/{location}/aclPolicies/{acl_policy}. Requires authorization_mode TOKEN_AUTH"
+  type        = string
+  default     = null
+}

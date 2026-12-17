@@ -41,7 +41,8 @@ module "valkey_cluster" {
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
-| authorization\_mode | The Immutable. Authorization mode of the instance. Possible values: AUTH\_DISABLED IAM\_AUTH | `string` | `"AUTH_DISABLED"` | no |
+| acl\_policy | The name of the ACL policy to attach to the instance. Format: projects/{project}/locations/{location}/aclPolicies/{acl\_policy}. Requires authorization\_mode TOKEN\_AUTH | `string` | `null` | no |
+| authorization\_mode | The Immutable. Authorization mode of the instance. Possible values: AUTH\_DISABLED, IAM\_AUTH, TOKEN\_AUTH | `string` | `"AUTH_DISABLED"` | no |
 | automated\_backup\_config | The automated backup config for a instance | <pre>object({<br>    start_time = string<br>    retention  = string<br>  })</pre> | `null` | no |
 | deletion\_protection\_enabled | If set to true deletion of the instance will fail | `bool` | `true` | no |
 | enable\_apis | Flag for enabling memorystore.googleapis.com in your project | `bool` | `false` | no |

@@ -74,9 +74,12 @@ spec:
         varType: number
         defaultValue: 0
       - name: authorization_mode
-        description: "The Immutable. Authorization mode of the instance. Possible values: AUTH_DISABLED IAM_AUTH"
+        description: "The Immutable. Authorization mode of the instance. Possible values: AUTH_DISABLED, IAM_AUTH, TOKEN_AUTH"
         varType: string
         defaultValue: AUTH_DISABLED
+      - name: acl_policy
+        description: "The name of the ACL policy to attach to the instance. Format: projects/{project}/locations/{location}/aclPolicies/{acl_policy}. Requires authorization_mode TOKEN_AUTH"
+        varType: string
       - name: transit_encryption_mode
         description: "Immutable. In-transit encryption mode of the instance. Possible values: TRANSIT_ENCRYPTION_DISABLED SERVER_AUTHENTICATION"
         varType: string

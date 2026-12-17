@@ -32,6 +32,7 @@ resource "google_memorystore_instance" "valkey_cluster" {
   node_type               = var.node_type
   transit_encryption_mode = var.transit_encryption_mode
   authorization_mode      = var.authorization_mode
+  acl_policy              = var.acl_policy
   engine_configs          = var.engine_configs
 
   dynamic "zone_distribution_config" {
